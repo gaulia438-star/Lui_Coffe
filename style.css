@@ -1,0 +1,863 @@
+:root {
+  --primary: #b6895b;
+  --bg: #010101;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 62.5%;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg);
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 7%;
+  background-color: rgba(1, 1, 1, 0.85);
+  border-bottom: 1px solid #513c28;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+}
+
+.navbar .navbar-logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  font-style: italic;
+}
+
+.navbar .navbar-logo span {
+  color: var(--primary);
+}
+
+.navbar .navbar-nav a {
+  color: #fff;
+  display: inline-block;
+  font-size: 1.3rem;
+  margin: 0 1rem;
+}
+
+.navbar .navbar-nav a:hover {
+  color: var(--primary);
+}
+
+.navbar .navbar-nav a::after {
+  content: "";
+  display: block;
+  padding-bottom: 0.4rem;
+  border-bottom: 0.1rem solid var(--primary);
+  transform: scaleX(0);
+  transition: 0.2s linear;
+}
+
+.navbar .navbar-nav a:hover::after {
+  transform: scaleX(0.5);
+}
+
+.navbar .navbar-extra {
+  display: flex;
+  align-items: center;
+}
+
+.navbar .navbar-extra a {
+  color: #fff;
+  margin: 0 0.6rem;
+  position: relative;
+}
+
+.navbar .navbar-extra a:hover {
+  color: var(--primary);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  background-color: var(--primary);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 50%;
+}
+
+#hamburger-menu {
+  display: none;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-image: linear-gradient(
+      rgb(129, 89, 36),
+      rgba(15, 12, 8, 0.5)
+    ),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHcxTLHHtfId9bsiymzjylYcfls_ArP760iPIG8CTAEQ&s=10");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 30%;
+  bottom: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(1, 1, 3, 1) 8%,
+    rgba(255, 255, 255, 0) 60%
+  );
+}
+
+.hero .content {
+  padding: 1.4rem 7%;
+  max-width: 58rem;
+  z-index: 1;
+}
+
+.hero .content h1 {
+  font-size: 4rem;
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(1, 1, 3, 0.6);
+  line-height: 1.2;
+}
+
+.hero .content h1 span {
+  color: var(--primary);
+}
+
+.hero .content p {
+  font-size: 1.5rem;
+  margin-top: 1rem;
+  line-height: 1.5;
+  font-weight: 300;
+  color: #f1f1f1;
+}
+
+.hero .content .cta {
+  margin-top: 1.4rem;
+  display: inline-block;
+  padding: 0.9rem 2.4rem;
+  font-size: 1.4rem;
+  color: #fff;
+  background-color: var(--primary);
+  border-radius: 0.5rem;
+}
+
+/* About & Menu Sections */
+.about,
+.menu {
+  padding: 7.5rem 7% 1.4rem;
+}
+
+.about h2,
+.menu h2,
+.contact h2 {
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 2.5rem;
+}
+
+.about h2 span,
+.menu h2 span,
+.contact h2 span {
+  color: var(--primary);
+}
+
+.about .row {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.about .row .about-img {
+  flex: 1 1 42rem;
+}
+
+.about .row .about-img img {
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+.about .row .content {
+  flex: 1 1 35rem;
+  padding: 0 1rem;
+}
+
+.about .row .content h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.about .row .content p {
+  margin-bottom: 0.8rem;
+  font-size: 1.4rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+.menu > p,
+.contact > p {
+  text-align: center;
+  max-width: 36rem;
+  margin: auto;
+  font-size: 1.4rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+.address-box {
+  text-align: center;
+  margin: 1.6rem 7% 0;
+  padding: 1rem 1.6rem;
+  background-color: #141414;
+  border: 1px solid #3a2b1d;
+  border-radius: 0.5rem;
+}
+
+.address-box .address-label {
+  font-size: 1.2rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.address-box .address-text {
+  font-size: 1.35rem;
+  color: #eee;
+  font-weight: 300;
+}
+
+.menu .row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 3.5rem;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.menu .row .menu-card {
+  text-align: center;
+  flex: 1 1 20rem;
+  max-width: 24rem;
+  padding: 1.6rem 1.2rem;
+  background-color: #121212;
+  border: 1px solid #2a221b;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.menu .row .menu-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+
+.menu .row .menu-card img {
+  border-radius: 50%;
+  width: 15rem;
+  height: 15rem;
+  object-fit: cover;
+  border: 2px solid var(--primary);
+}
+
+.menu .row .menu-card .menu-card-title {
+  margin: 1.1rem auto 0.4rem;
+  font-size: 1.5rem;
+}
+
+.menu .row .menu-card .menu-card-price {
+  color: var(--primary);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.btn-varian {
+  padding: 0.6rem 1.4rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--primary);
+  color: #fff;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.btn-varian:hover {
+  background-color: #9e7348;
+}
+
+/* Food Menu Grid */
+.food-menu {
+  padding: 7.5rem 7% 2rem;
+}
+
+.food-menu h2,
+.food-menu > p {
+  text-align: center;
+  max-width: 45rem;
+  margin: auto;
+}
+
+.food-menu .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.2rem;
+  margin-top: 3.5rem;
+}
+
+.food-menu .row .menu-card {
+  flex: 1 1 24rem;
+  max-width: 28rem;
+  text-align: center;
+  background-color: #161616;
+  padding: 1.8rem;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.food-menu .row .menu-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+
+.food-menu .row .menu-card .menu-card-img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  transition: opacity 0.2s ease;
+}
+
+.food-menu .row .menu-card .menu-card-title {
+  margin: 1.2rem auto 0.5rem;
+  font-size: 1.4rem;
+}
+
+.food-menu .row .menu-card .menu-card-desc {
+  font-size: 1rem;
+  color: #ccc;
+  margin-bottom: 1rem;
+}
+
+.varian-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.varian-btn {
+  background-color: #262626;
+  color: #ddd;
+  border: 1px solid #444;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.varian-btn:hover {
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.varian-btn.active {
+  background-color: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.food-menu .row .menu-card .menu-card-price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Contact Section: Map di pinggir kiri, Form di kanan */
+.contact {
+  padding: 7.5rem 2% 2rem 0;
+  width: 100%;
+}
+
+.contact .row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 2.2rem;
+  margin-top: 2rem;
+  width: 100%;
+  background-color: transparent;
+}
+
+.contact .row .map {
+  order: 1;
+  flex: 1 1 55%;
+  width: 55%;
+  min-height: 40rem;
+  border: 1px solid #3a2b1d;
+  border-radius: 0 0.8rem 0.8rem 0;
+  overflow: hidden;
+}
+
+.contact .row form {
+  order: 2;
+  flex: 1 1 45%;
+  width: 45%;
+  padding: 3rem 2.5rem;
+  background-color: #161616;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.8rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact .row form .input-group {
+  display: flex;
+  align-items: center;
+  margin-top: 1.5rem;
+  background-color: var(--bg);
+  border: 1px solid #444;
+  padding-left: 1.5rem;
+  border-radius: 0.4rem;
+}
+
+.contact .row form .input-group input {
+  width: 100%;
+  padding: 1.2rem;
+  font-size: 1.4rem;
+  background: none;
+  color: #fff;
+}
+
+.contact .row form .btn {
+  margin-top: 2.2rem;
+  display: inline-block;
+  align-self: center;
+  padding: 1rem 2.6rem;
+  font-size: 1.4rem;
+  color: #fff;
+  background-color: var(--primary);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+/* Footer penuh kiri ke kanan */
+footer {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 3.5rem;
+  background-color: var(--primary);
+  text-align: center;
+  padding: 1.6rem 2rem 2.4rem;
+}
+
+footer .socials {
+  padding: 0.8rem 0;
+}
+
+footer .socials a {
+  color: #fff;
+  margin: 0 0.8rem;
+}
+
+footer .socials a:hover,
+footer .links a:hover {
+  color: var(--bg);
+}
+
+footer .links {
+  margin-bottom: 1.2rem;
+}
+
+footer .links a {
+  color: #fff;
+  font-size: 1.35rem;
+  padding: 0.5rem 1rem;
+}
+
+footer .credit {
+  font-size: 1.25rem;
+}
+
+footer .credit .footer-address {
+  margin-bottom: 0.4rem;
+  color: #fff;
+}
+
+footer .credit a {
+  color: var(--bg);
+  font-weight: 700;
+}
+
+/* Modal Pop-up Varian Kopi */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-container {
+  background-color: #181818;
+  border: 1px solid var(--primary);
+  border-radius: 0.8rem;
+  width: 100%;
+  max-width: 48rem;
+  padding: 2rem;
+  position: relative;
+  color: #fff;
+}
+
+.close-modal {
+  position: absolute;
+  top: 1rem;
+  right: 1.4rem;
+  background: none;
+  color: #aaa;
+  font-size: 2.4rem;
+  cursor: pointer;
+}
+
+.close-modal:hover {
+  color: #fff;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 1.2rem;
+}
+
+.modal-header img {
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary);
+}
+
+.modal-header h3 {
+  font-size: 1.8rem;
+  color: var(--primary);
+}
+
+.modal-header p {
+  font-size: 1.25rem;
+  color: #ccc;
+  margin-top: 0.2rem;
+}
+
+.modal-body {
+  margin-top: 1.4rem;
+}
+
+.option-group {
+  margin-bottom: 1.4rem;
+}
+
+.option-group label {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.option-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.chip {
+  padding: 0.6rem 1rem;
+  font-size: 1.2rem;
+  font-family: "Poppins", sans-serif;
+  background-color: #262626;
+  color: #ddd;
+  border: 1px solid #444;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.chip.active {
+  background-color: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #333;
+  padding-top: 1.2rem;
+  margin-top: 1rem;
+  gap: 1rem;
+}
+
+.total-box span {
+  display: block;
+  font-size: 1.2rem;
+  color: #bbb;
+}
+
+.total-box strong {
+  font-size: 1.6rem;
+  color: var(--primary);
+}
+
+.btn-order {
+  padding: 0.9rem 1.5rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--primary);
+  color: #fff;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+/* Panel Keranjang Belanja */
+.shopping-cart {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 34rem;
+  max-width: 90vw;
+  height: 100vh;
+  background-color: #161616;
+  color: #fff;
+  padding: 2rem;
+  border-left: 1px solid var(--primary);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: right 0.3s ease;
+}
+
+.shopping-cart.active {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 1rem;
+}
+
+.close-cart {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: #222;
+  padding: 0.8rem;
+  border-radius: 0.5rem;
+}
+
+.cart-item img {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+
+.cart-item-info {
+  flex: 1;
+  text-align: left;
+}
+
+.cart-item-info h4 {
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.cart-item-info small {
+  display: block;
+  color: #bbb;
+}
+
+.cart-item-info span {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.remove-item-btn {
+  background: none;
+  border: none;
+  color: #ff5c5c;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.cart-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 1rem;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.cart-total strong {
+  color: var(--primary);
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 0.85rem;
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Media Queries (Responsif) */
+@media (max-width: 768px) {
+  #hamburger-menu {
+    display: inline-block;
+  }
+
+  .navbar .navbar-nav {
+    position: absolute;
+    top: 100%;
+    right: -100%;
+    background-color: #fff;
+    width: 26rem;
+    height: 100vh;
+    transition: 0.3s;
+  }
+
+  .navbar .navbar-nav.active {
+    right: 0;
+  }
+
+  .navbar .navbar-nav a {
+    color: var(--bg);
+    display: block;
+    margin: 1.5rem;
+    padding: 0.5rem;
+    font-size: 1.8rem;
+  }
+
+  .about .row {
+    flex-wrap: wrap;
+  }
+
+  .about .row .about-img img {
+    height: 24rem;
+    object-fit: cover;
+  }
+
+  .about .row .content {
+    padding: 0;
+  }
+
+  .contact {
+    padding: 7.5rem 2% 2rem 2%;
+  }
+
+  .contact .row {
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .contact .row .map,
+  .contact .row form {
+    flex: 1 1 100%;
+    width: 100%;
+    border-radius: 0.8rem;
+  }
+
+  .contact .row .map {
+    height: 28rem;
+    min-height: 28rem;
+  }
+
+  .contact .row form {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 450px) {
+  html {
+    font-size: 55%;
+  }
+}

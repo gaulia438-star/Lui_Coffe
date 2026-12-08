@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kopi Kenangan Senja</title>
+
+    <script src="js/script.js"></script>
+<!-- atau <script src="script.js"></script> sesuai letak file script.js -->
+
+    <!-- Fonts Google (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHcxTLHHtfId9bsiymzjylYcfls_ArP760iPIG8CTAEQ&s=10"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Navbar start -->
+    <nav class="navbar">
+      <a href="#" class="navbar-logo">LUI<span>Coffee</span>.</a>
+
+      <div class="navbar-nav">
+        <a href="#home">Home</a>
+        <a href="#about">Tentang LUI Coffee</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Kontak</a>
+      </div>
+
+      <div class="navbar-extra">
+        <a href="#menu" id="search-button" title="Cari Menu"><i data-feather="search"></i></a>
+        <a href="#menu" id="shopping-cart-button" title="Keranjang">
+          <i data-feather="shopping-cart"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+        <a href="#" id="hamburger-menu" title="Menu"><i data-feather="menu"></i></a>
+      </div>
+    </nav>
+    <!-- Navbar end -->
+    <div class="shopping-cart" id="shoppingCart">
+  <div class="cart-header">
+    <h3>Keranjang Pesanan</h3>
+    <button type="button" class="close-cart" id="closeCart">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="empty-cart-msg">Keranjang masih kosong.</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total Bayar:</span>
+      <strong id="cartTotalPrice">IDR 0</strong>
+    </div>
+    <button type="button" class="checkout-btn" onclick="checkoutKeranjang()">
+      Pesan Sekarang
+    </button>
+  </div>
+</div>
+
+    <!-- Hero Section start -->
+    <section class="hero" id="home">
+      <main class="content">
+        <h1>Tuang Ceritamu Di <span>LUI Coffee</span></h1>
+        <p>
+          <p>
+       Dari aroma yang menenangkan hingga rasa yang konsisten di tiap cangkir,
+       LUI Coffee hadir untuk melengkapi hari-harimu—baik untuk dinikmati di
+       kedai maupun dibawa pulang.
+      </p>
+        </p>
+        <a href="#menu" class="cta">Beli Sekarang</a>
+      </main>
+    </section>
+    <!-- Hero Section end -->
+
+    <!-- About Section start -->
+    <section id="about" class="about">
+      <h2><span>Tentang</span> Kami</h2>
+
+      <div class="row">
+        <div class="about-img">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4K-QrKO2SvaOJrMZb-yrk6k94AYUYuE9d_xkgegvdGw&s=10"
+            alt="Tentang Kopi LUI Coffee"
+          />
+        </div>
+        <div class="content">
+          <h3>Kenapa harus LuiCoffee?</h3>
+          <p>
+          "Di LUI Coffee, setiap biji kopi dipilih dengan teliti lalu diseduh
+          dengan komposisi yang terjaga, agar aroma dan rasanya selalu
+          menghadirkan kesan yang sama akrabnya."
+          </p>
+          <p>
+           "Dilengkapi suasana yang nyaman dan santai, tempat ini pas dijadikan
+            persinggahan harian maupun ruang berdiskusi.."
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- About Section end -->
+
+    <!-- Menu Section start -->
+    <section id="menu" class="menu">
+      <h2><span>Menu</span> LuiCoffee</h2>
+      <p>
+        Klik menu kopi di bawah untuk memilih varian rasa, penyajian panas atau
+        dingin, dan tingkat gula.
+      </p>
+
+      <div class="row">
+        <div class="menu-card" data-menu="espresso">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1_9-4D_O62M3dEL3MwSQRMV1aWLpb1rCUcoetJ-1cPg&s=10"
+            alt="Espresso"
+            class="menu-card-img"
+          />
+          <h3 class="menu-card-title">- Espresso -</h3>
+          <p class="menu-card-price">IDR 15K</p>
+          <button type="button" class="btn-varian">Pilih Varian</button>
+        </div>
+
+        <div class="menu-card" data-menu="cappuccino">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4FccuPIqrH1D7eiXv_M6vT2apL3H5Y2k5iHOYyATHdg&s=10"
+            alt="Cappuccino"
+            class="menu-card-img"
+          />
+          <h3 class="menu-card-title">- Cappuccino -</h3>
+          <p class="menu-card-price">IDR 20K</p>
+          <button type="button" class="btn-varian">Pilih Varian</button>
+        </div>
+
+        <div class="menu-card" data-menu="latte">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT80XBenSU8LaXXjkTk-ETYJQtcxlM7sze6Mhw4z-qhOw&s=10"
+            alt="Caffe Latte"
+            class="menu-card-img"
+          />
+          <h3 class="menu-card-title">- Caffe Latte -</h3>
+          <p class="menu-card-price">IDR 22K</p>
+          <button type="button" class="btn-varian">Pilih Varian</button>
+        </div>
+
+        <div class="menu-card" data-menu="americano">
+          <img
+            src="https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=500&q=80"
+            alt="Americano"
+            class="menu-card-img"
+          />
+          <h3 class="menu-card-title">- Americano -</h3>
+          <p class="menu-card-price">IDR 18K</p>
+          <button type="button" class="btn-varian">Pilih Varian</button>
+        </div>
+
+        <div class="menu-card" data-menu="gula-aren">
+          <img
+            src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=500&q=80"
+            alt="Kopi Gula Aren"
+            class="menu-card-img"
+          />
+          <h3 class="menu-card-title">- Kopi Gula Aren -</h3>
+          <p class="menu-card-price">IDR 19K</p>
+          <button type="button" class="btn-varian">Pilih Varian</button>
+        </div>
+
+        <div class="menu-card" data-menu="macchiato">
+          <img
+            src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=500&q=80"
+            alt="Caramel Macchiato"
+            class="menu-card-img"
+          />
+          <h3 class="menu-card-title">- Caramel Macchiato -</h3>
+          <p class="menu-card-price">IDR 24K</p>
+          <button type="button" class="btn-varian">Pilih Varian</button>
+        </div>
+      </div>
+    </section>
+    <!-- Menu Section end -->
+    <!-- Bagian Menu Makanan -->
+  <section id="food-menu" class="food-menu">
+  <h2><span>Menu</span> Makanan</h2>
+  <p>Pilihan camilan, pastry, dan makanan pendamping dengan varian rasa favoritmu.</p>
+
+  <div class="row">
+    <!-- Kartu 1: Croissant -->
+    <div class="menu-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLBvGoOEwYMbBKvS1VdeTn5KPMnwBpU5mevgojHH354A&s=10" alt="Croissant" class="menu-card-img" />
+      <h3 class="menu-card-title">- Croissant -</h3>
+      <p class="menu-card-desc">Pastry renyah berlapis mentega dengan aroma hangat.</p>
+
+      <div class="varian-group">
+        <button class="varian-btn active" onclick="pilihVarian(this, 'IDR 18.000')">Original Butter</button>
+        <button class="varian-btn" onclick="pilihVarian(this, 'IDR 21.000')">Choco Lava</button>
+        <button class="varian-btn" onclick="pilihVarian(this, 'IDR 23.000')">Almond</button>
+      </div>
+
+      <p class="menu-card-price">IDR 18.000</p>
+    </div>
+
+    <!-- Kartu 2: French Fries -->
+    <div class="menu-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2PXqGrvtYeaTg3akrME9OqtDIZPnYgUgtKoWYqv1P9g&s=10" alt="French Fries" class="menu-card-img" />
+      <h3 class="menu-card-title">- French Fries -</h3>
+      <p class="menu-card-desc">Kentang goreng renyah di luar, lembut di dalam.</p>
+
+      <div class="varian-group">
+        <button class="varian-btn active" onclick="pilihVarian(this, 'IDR 15.000')">Original</button>
+        <button class="varian-btn" onclick="pilihVarian(this, 'IDR 17.000')">BBQ</button>
+        <button class="varian-btn" onclick="pilihVarian(this, 'IDR 18.000')">Cheese</button>
+      </div>
+
+      <p class="menu-card-price">IDR 15.000</p>
+    </div>
+
+    <!-- Kartu 3: Pisang Bakar -->
+    <div class="menu-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhSiTo8i2eIjmy-4IfN8OYu4-m2ZCLRURm7K0XnOI8IQ&s=10" alt="Pisang Bakar" class="menu-card-img" />
+      <h3 class="menu-card-title">- Pisang Bakar -</h3>
+      <p class="menu-card-desc">Manis legit pisang bakar dengan topping melimpah.</p>
+
+      <div class="varian-group">
+        <button class="varian-btn active" onclick="pilihVarian(this, 'IDR 16.000')">Cokelat Keju</button>
+        <button class="varian-btn" onclick="pilihVarian(this, 'IDR 18.000')">Tiramisu</button>
+        <button class="varian-btn" onclick="pilihVarian(this, 'IDR 18.000')">Matcha</button>
+      </div>
+
+      <p class="menu-card-price">IDR 16.000</p>
+    </div>
+
+    <!-- Kartu 4: Rice Bowl -->
+    <div class="menu-card">
+  <!-- Gambar utama (default varian pertama) -->
+  <img
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJx8-q_FHoJRdSubXIxzgm7capqQE-fy96GoK_06wCvA&s=10"
+    alt="Chicken Rice Bowl"
+    class="menu-card-img"
+  />
+  <h3 class="menu-card-title">- Chicken Rice Bowl -</h3>
+  <p class="menu-card-desc">Nasi hangat dengan potongan ayam saus pilihan.</p>
+
+  <div class="varian-group">
+    <button
+      type="button"
+      class="varian-btn active"
+      onclick="pilihVarian(this, 'IDR 25.000', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJgk4zJ8qpN2CCCql8LzCfEj9b_SucJH0J7YJ7K7aPvw&s=10')"
+    >
+      Teriyaki
+    </button>
+    <button
+      type="button"
+      class="varian-btn"
+      onclick="pilihVarian(this, 'IDR 25.000', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsG7YkOVs9UD8-9mrkQaar_lWr7SF0rBtvJTifZT8tYQ&s=10')"
+    >
+      Blackpepper
+    </button>
+    <button
+      type="button"
+      class="varian-btn"
+      onclick="pilihVarian(this, 'IDR 27.000', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREvopEmocfR_drFhzLPY-Bq6j0RSk4uh7Hcjsz8lg0yQ&s')"
+    >
+      Salted Egg
+    </button>
+  </div>
+
+  <p class="menu-card-price">IDR 25.000</p>
+</div>
+<!-- Kartu 5: Nasi Katsu -->
+<div class="menu-card">
+  <img
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv_ZenhgEK5pq5LIX2WVskDNuS6niIqpGXaNW9dggsSg&s=10"
+    alt="Nasi Chicken Katsu"
+    class="menu-card-img"
+  />
+  <h3 class="menu-card-title">- Nasi Chicken Katsu -</h3>
+  <p class="menu-card-desc">Ayam katsu renyah berbalut tepung panko dengan nasi hangat.</p>
+
+  <div class="varian-group">
+    <button
+      type="button"
+      class="varian-btn active"
+      onclick="pilihVarian(this, 'IDR 25.000', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdoXwXaSS48WgUm97dTy92vGdpg-YZnffPWM8GAfkeJA&s=10')"
+    >
+      Curry Jepang
+    </button>
+    <button
+      type="button"
+      class="varian-btn"
+      onclick="pilihVarian(this, 'IDR 23.000', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOtO9uhjQQKPRi68j-zbXWHubbPWmIvV_-wwP49f1FRQ&s=10')"
+    >
+      Teriyaki
+    </button>
+    <button
+      type="button"
+      class="varian-btn"
+      onclick="pilihVarian(this, 'IDR 21.000', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCqiic9tGe9mTHuodpGsj1AEzyJ_MLO03s40R9F0srTw&s=10')"
+    >
+      Sambal Pedas
+    </button>
+  </div>
+
+  <p class="menu-card-price">IDR 23.000</p>
+</div>
+
+ <!-- Kartu Menu 6: Nasi Ayam Suwir -->
+<div class="menu-card">
+  <img
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv_ZenhgEK5pq5LIX2WVskDNuS6niIqpGXaNW9dggsSg&s=10"
+    alt="Nasi Ayam Suwir"
+    class="menu-card-img"
+  />
+  <h3 class="menu-card-title">-  Nasi Ayam Suwir-</h3>
+  <p class="menu-card-desc">Nasi hangat dengan potongan ayam suwir dan sambal pedas.</p>
+
+  <div class="varian-group">
+    <button
+      type="button"
+      class="varian-btn active"
+      onclick="pilihVarian(this, 'IDR 20.000', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdoXwXaSS48WgUm97dTy92vGdpg-YZnffPWM8GAfkeJA&s=10')"
+    >
+      original
+    </button>
+    <button
+      type="button"
+      class="varian-btn"
+      onclick="pilihVarian(this, 'IDR 25.000', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOtO9uhjQQKPRi68j-zbXWHubbPWmIvV_-wwP49f1FRQ&s=10')"
+    >
+      Spesial
+    </button>
+    
+  <p class="menu-card-price">IDR 23.000</p>
+</div>
+</div>
+
+
+<!-- Contact Section start -->
+    <section id="contact" class="contact">
+      <h2><span>Kontak</span> Kami</h2>
+      <p>
+        Kunjungi kedai kami di lokasi di bawah ini atau kirimkan pesan melalui
+        formulir kontak.
+      </p>
+
+     <div class="address-box">
+      <p class="address-label">Alamat Kedai:</p>
+      <p class="address-text">
+        Jl. Raya  Desa Batu Bintang (Buka setiap hari 08.00 - 23.00 WIB)
+      </p>
+     </div>
+
+    <div class="row">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126748.56347862248!2d107.57311709266248!3d-6.903444341687889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e6398252477f%3A0x146a1f93d3e815b2!2sBandung%2C%20Kota%20Bandung%2C%20Jawa%20Barat!5e0!3m2!1sid!2sid!4v1672475714125!5m2!1sid!2sid"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="map"
+      ></iframe>
+
+       <form action="" id="contact-form">
+        <div class="input-group">
+          <i data-feather="user"></i>
+          <input type="text" placeholder="nama" required />
+          </div>
+        <div class="input-group">
+          <i data-feather="mail"></i>
+          <input type="email" placeholder="email" required />
+          </div>
+        <div class="input-group">
+           <i data-feather="phone"></i>
+           <input type="text" placeholder="no hp" required />
+          </div>
+        <button type="submit" class="btn">kirim pesan</button>
+        </form>
+      </div>
+    </section>
+    <!-- Contact Section end -->
+
+    <!-- Footer start -->
+     
+    <footer>
+      <div class="socials">
+  <a
+    href="https://www.instagram.com/k_auliaaaaa?evlk=MTJza2E2bm4zczVhZg=="
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram"
+    title="Instagram"
+  >
+    <i data-feather="instagram"></i>
+  </a>
+
+  <a
+  href="https://mobile.capcutshare.com/sv2/ZSsoh2FR7/"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="CapCut"
+  title="CapCut"
+>
+  <i data-feather="video"></i>
+</a>
+
+<a
+  href="https://www.tiktok.com/@wahyuiskandar367?_r=1&_t=ZS-9C3oo3htZR6"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="TikTok"
+  title="TikTok"
+>
+  <svg
+    viewBox="0 0 24 24"
+    width="24"
+    height="24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+  </svg>
+</a>
+  <a
+    href="https://wa.me/message/M7A3DY3JGCMWM1"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp"
+    title="WhatsApp"
+  >
+    <i data-feather="message-circle"></i>
+  </a>
+
+      <div class="credit">
+        <p class="footer-address">Jl. Senja Bahagia No. 12, Pusat Kota</p>
+        <p>Created by <a href="#home">Kopi LuiCoffee</a>. | &copy; 2026.</p>
+      </div>
+    </footer>
+    <!-- Footer end -->
+
+    <!-- Modal Pilihan Varian Rasa Start -->
+    <div class="modal" id="varian-modal">
+      <div class="modal-container">
+        <button type="button" class="close-modal" id="close-modal">&times;</button>
+
+        <div class="modal-header">
+          <img id="modal-img" src="" alt="Foto Kopi" />
+          <div>
+            <h3 id="modal-title">Nama Kopi</h3>
+            <p id="modal-desc">Deskripsi singkat menu kopi.</p>
+          </div>
+        </div>
+
+        <div class="modal-body">
+          <div class="option-group">
+            <label>1. Pilih Varian Rasa:</label>
+            <div class="option-chips" id="flavor-options"></div>
+          </div>
+
+          <div class="option-group">
+            <label>2. Penyajian:</label>
+            <div class="option-chips" id="temp-options">
+              <button type="button" class="chip active" data-val="Ice (Dingin)">Ice (Dingin)</button>
+              <button type="button" class="chip" data-val="Hot (Panas)">Hot (Panas)</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label>3. Tingkat Gula:</label>
+            <div class="option-chips" id="sugar-options">
+              <button type="button" class="chip active" data-val="Normal Sugar">Normal</button>
+              <button type="button" class="chip" data-val="Less Sugar">Less Sugar</button>
+              <button type="button" class="chip" data-val="No Sugar">Tanpa Gula</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="total-box">
+            <span>Total Harga:</span>
+            <strong id="modal-price">IDR 15.000</strong>
+          </div>
+          <button type="button" class="btn-order" id="add-to-cart-btn">
+            + Tambah ke Pesanan
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Modal Pilihan Varian Rasa End -->
+
+    <!-- Jalankan Feather Icons -->
+    <script>
+      feather.replace();
+    </script>
+
+    <!-- Javascript -->
+    <script src="script.js"></script>
+  </body>
+</html>
