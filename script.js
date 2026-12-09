@@ -193,15 +193,41 @@ function pilihVarian(tombol, hargaBaru, gambarBaru) {
   });
 }
 
+// Deteksi key menu dari atribut atau judul kartu
+function getMenuKey(card) {
+  const attrKey = card.getAttribute("data-menu") || card.dataset.menu;
+  if (attrKey && menuVariants[attrKey]) return attrKey;
+
+  const text = (
+    card.dataset.name ||
+    card.querySelector(".menu-card-title")?.textContent ||
+    ""
+  ).toLowerCase();
+
+  if (text.includes("espresso")) return "espresso";
+  if (text.includes("cappuccino")) return "cappuccino";
+  if (text.includes("latte")) return "latte";
+  if (text.includes("americano")) return "americano";
+  if (text.includes("aren")) return "gula-aren";
+  if (text.includes("macchiato") || text.includes("caramel")) return "macchiato";
+  return null;
+}
+
 // Elemen Modal Kopi
-const modal = document.getElementById("varian-modal");
-const closeModalBtn = document.getElementById("close-modal");
+const modal =
+  document.getElementById("varian-modal") || document.querySelector(".modal");
+const closeModalBtn =
+  document.getElementById("close-modal") || document.querySelector(".close-modal");
 const modalImg = document.getElementById("modal-img");
 const modalTitle = document.getElementById("modal-title");
 const modalDesc = document.getElementById("modal-desc");
 const flavorOptionsEl = document.getElementById("flavor-options");
-const modalPriceEl = document.getElementById("modal-price");
-const addToCartBtn = document.getElementById("add-to-cart-btn");
+const modalPriceEl =
+  document.getElementById("modal-price") || document.getElementById("modal-total");
+const addToCartBtn =
+  document.getElementById("add-to-cart-btn") ||
+  document.getElementById("btn-add-to-cart") ||
+  document.querySelector(".btn-order");
 
 let selectedCoffee = "";
 let selectedFlavor = "";
@@ -212,88 +238,118 @@ let selectedImg = "";
 
 function bukaModalKopiDariCard(card) {
   if (!card || !modal) return;
-  const key = card.getAttribute("data-menu");
-  const data = menuVariants[key];
-  if (!data) return;
+  const key = getMenuKey(card);
+  const data = key ? menuVariants[key] : null;
+  const fallbackName =
+    card.dataset.name ||
+    card.querySelector(".menu-card-title")?.textContent.replace(/-/g, "").trim() ||
+    "Menu Kopi";
+  const fallbackImg = card.dataset.img || card.querySelector("img")?.src || "";
+  const priceText = card.querySelector(".menu-card-price")?.textContent || "15000";
+  const fallbackPrice = card.dataset.price
+    ? Number(card.dataset.price)
+    : Number(priceText.replace(/[^0-9]/g, "")) *
+        (priceText.toUpperCase().includes("K") ? 1000 : 1) || 15000;
 
-  selectedCoffee = data.name;
-  selectedImg = data.img;
-  if (modalImg) modalImg.src = data.img;
-  if (modalTitle) modalTitle.textContent = data.name;
-  if (modalDesc) modalDesc.textContent = data.desc;
+  if (data) {
+    selectedCoffee = data.name;
+    selectedImg = data.img || fallbackImg;
+    selectedFlavor = data.flavors[0].label;
+    selectedPrice = data.flavors[0].price;
 
-  if (flavorOptionsEl) {
-    flavorOptionsEl.innerHTML = "";
-    data.flavors.forEach((item, index) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "chip" + (index === 0 ? " active" : "");
-      btn.textContent = `${item.label} (${item.price / 1000}K)`;
-      btn.addEventListener("click", () => {
-        flavorOptionsEl.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-        btn.classList.add("active");
-        selectedFlavor = item.label;
-        selectedPrice = item.price;
-        if (modalPriceEl) modalPriceEl.textContent = formatRupiah(selectedPrice);
+    if (modalImg && selectedImg) modalImg.src = selectedImg;
+    if (modalTitle) modalTitle.textContent = data.name;
+    if (modalDesc) modalDesc.textContent = data.desc;
+
+    if (flavorOptionsEl) {
+      flavorOptionsEl.innerHTML = "";
+      data.flavors.forEach((item, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (index === 0 ? " active" : "");
+        btn.textContent = `${item.label} (${item.price / 1000}K)`;
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          flavorOptionsEl
+            .querySelectorAll(".chip")
+            .forEach((c) => c.classList.remove("active"));
+          btn.classList.add("active");
+          selectedFlavor = item.label;
+          selectedPrice = item.price;
+          if (modalPriceEl) modalPriceEl.textContent = formatRupiah(selectedPrice);
+        });
+        flavorOptionsEl.appendChild(btn);
       });
-      flavorOptionsEl.appendChild(btn);
-    });
+    }
+  } else {
+    selectedCoffee = fallbackName;
+    selectedImg = fallbackImg;
+    selectedFlavor = "Original";
+    selectedPrice = fallbackPrice;
+
+    if (modalImg && selectedImg) modalImg.src = selectedImg;
+    if (modalTitle) modalTitle.textContent = selectedCoffee;
+    if (modalDesc) modalDesc.textContent = "Varian kopi pilihan LUI Coffee.";
   }
 
-  selectedFlavor = data.flavors[0].label;
-  selectedPrice = data.flavors[0].price;
+  selectedTemp = "Ice (Dingin)";
+  selectedSugar = "Normal Sugar";
   if (modalPriceEl) modalPriceEl.textContent = formatRupiah(selectedPrice);
 
-  modal.classList.add("show");
-  modal.classList.add("active");
+  modal.style.display = "flex";
+  modal.classList.add("show", "active");
 }
-// Tambah pesanan kopi ke keranjang agar tampil di #cartItems
-addToCartBtn.addEventListener("click", () => {
-  const varianKopinya = `${selectedFlavor} • ${selectedTemp} • ${selectedSugar}`;
-  const gambarKopinya = selectedImg || (modalImg ? modalImg.src : "");
 
-  const idxSama = keranjang.findIndex(
-    (item) => item.nama === selectedCoffee && item.varian === varianKopinya
-  );
+function tutupModalKopi() {
+  if (!modal) return;
+  modal.style.display = "";
+  modal.classList.remove("show", "active");
+}
 
-  if (idxSama !== -1) {
-    keranjang[idxSama].qty += 1;
-  } else {
-    keranjang.push({
-      nama: selectedCoffee,
-      varian: varianKopinya,
-      hargaAngka: selectedPrice,
-      gambar: gambarKopinya,
-      qty: 1,
-    });
+// Event delegation agar tombol "Pilih Varian" & kartu menu kopi selalu bisa dipencet
+document.addEventListener("click", function (e) {
+  const btnVarian = e.target.closest(".btn-varian");
+  if (btnVarian) {
+    e.preventDefault();
+    e.stopPropagation();
+    const card = btnVarian.closest(".menu-card");
+    bukaModalKopiDariCard(card);
+    return;
   }
 
-  renderKeranjang();
-  modal.classList.remove("show");
-  modal.classList.remove("active");
-
-  alert(
-    `Ditambahkan ke pesanan:\n` +
-      `• Menu: ${selectedCoffee}\n` +
-      `• Varian: ${selectedFlavor}\n` +
-      `• Penyajian: ${selectedTemp} | ${selectedSugar}\n` +
-      `• Harga: ${formatRupiah(selectedPrice)}`
-  );
+  const menuCard = e.target.closest(".menu .menu-card");
+  if (menuCard && !e.target.closest("a, button, input")) {
+    e.preventDefault();
+    bukaModalKopiDariCard(menuCard);
+  }
 });
+
+// Tambah pesanan kopi ke keranjang agar tampil di #cartItems
+if (addToCartBtn) {
+  addToCartBtn.addEventListener("click", () => {
+    const varianKopinya = `${selectedFlavor} • ${selectedTemp} • ${selectedSugar}`;
+    const gambarKopinya = selectedImg || (modalImg ? modalImg.src : "");
+
+    tambahItemKeKeranjang({
+      nama: selectedCoffee || "Kopi",
+      varian: varianKopinya,
+      hargaAngka: Number(selectedPrice) || 15000,
+      gambar: gambarKopinya
+    });
+
+    tutupModalKopi();
+  });
+}
 
 // Tutup modal kopi
 if (closeModalBtn && modal) {
-  closeModalBtn.addEventListener("click", () => {
-    modal.classList.remove("show");
-    modal.classList.remove("active");
-  });
+  closeModalBtn.addEventListener("click", tutupModalKopi);
 }
 
 if (modal) {
   modal.addEventListener("click", (e) => {
     if (e.target === modal) {
-      modal.classList.remove("show");
-      modal.classList.remove("active");
+      tutupModalKopi();
     }
   });
 }
@@ -329,5 +385,27 @@ if (contactForm) {
     e.preventDefault();
     alert("Terima kasih! Pesanmu untuk Kopi Kenangan Senja sudah terkirim.");
     contactForm.reset();
+  });
+}
+const tempOptionsEl = document.getElementById("temp-options");
+const sugarOptionsEl = document.getElementById("sugar-options");
+
+if (tempOptionsEl) {
+  tempOptionsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    tempOptionsEl.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+    btn.classList.add("active");
+    selectedTemp = btn.dataset.val || btn.textContent.trim();
+  });
+}
+
+if (sugarOptionsEl) {
+  sugarOptionsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    sugarOptionsEl.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+    btn.classList.add("active");
+    selectedSugar = btn.dataset.val || btn.textContent.trim();
   });
 }
